@@ -62,7 +62,7 @@ partial class App:Form {
  }
  public App(){
   bubble.mascot=wave.mascot;
-  Text="LazyPapy Core 1.3.0";Font=new Font("Segoe UI",10);ForeColor=ink;BackColor=Color.FromArgb(247,250,249);
+  Text="LazyPapy Core 1.3.1";Font=new Font("Segoe UI",10);ForeColor=ink;BackColor=Color.FromArgb(247,250,249);
   ClientSize=new Size(514,583);FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
   Icon=Theme.AppIcon();tray.Icon=Icon;tray.Text=Text;Design();
   ReadEngine();SetupPanel(File.Exists("preferences.txt")?File.ReadAllLines("preferences.txt"):new string[0]);

@@ -149,9 +149,9 @@ partial class App{
   if(cfg.Kind==4&&!cfg.Approved)throw new Exception("Требуется согласие на облачную обработку.");
   return new{kind=cfg.Kind,model=cfg.Model,address=cfg.Address,token=cfg.Token};
  }
- static Inventory Scan(SettingsAI settings,IProgress<EngineConfig> progress=null){
+ static Inventory Scan(SettingsAI settings,IProgress<EngineConfig> progress=null,bool refresh=false){
   var json=new JavaScriptSerializer();
-  var data=json.Serialize(new{Stream=progress!=null,settings.Folders,Endpoints=settings.All().Where(c=>c.Kind==1||c.Kind==2||c.Kind==5).Select(c=>new{c.Kind,c.Address})});
+  var data=json.Serialize(new{IndexDisks=true,Refresh=refresh,Stream=progress!=null,settings.Folders,Endpoints=settings.All().Where(c=>c.Kind==1||c.Kind==2||c.Kind==5).Select(c=>new{c.Kind,c.Address})});
   var psi=new ProcessStartInfo(Path.GetFullPath(@"runtime\python.exe"),"-B discover.py"){
    UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,
    WorkingDirectory=Directory.GetCurrentDirectory()
@@ -167,7 +167,7 @@ partial class App{
     return final;
    });
    var bytes=Encoding.UTF8.GetBytes(data+"\n");p.StandardInput.BaseStream.Write(bytes,0,bytes.Length);p.StandardInput.Close();
-   if(!p.WaitForExit(15000)){p.Kill();throw new TimeoutException();}
+   if(!p.WaitForExit(180000)){p.Kill();throw new TimeoutException();}
    if(p.ExitCode!=0)throw new IOException();
    return json.Deserialize<Inventory>(read.Result);
   }
@@ -195,7 +195,7 @@ partial class App{
   }
   SetEngine();
  }
- async void DiscoverAtStartup(){
+ async void DiscoverAtStartup(bool refresh=false){
   if(downloading||indexing||configuring||busy||opening||mic!=null||exitRequested||DateTime.UtcNow<nextIndex)return;
   indexing=true;scanError=false;searchTime.Restart();int stamp=generation;var snapshot=aiSettings;
   var progress=new Progress<EngineConfig>(c=>{
@@ -207,7 +207,7 @@ partial class App{
   });
   nextIndex=DateTime.UtcNow.AddMinutes(2);
   try{
-   var result=await Task.Run(()=>Scan(snapshot,progress));
+   var result=await Task.Run(()=>Scan(snapshot,progress,refresh));
    if(IsDisposed||exitRequested||stamp!=generation)return;
    if(configuring||busy||opening||mic!=null){nextIndex=DateTime.UtcNow.AddSeconds(5);return;}
    ApplyIndex(result);
@@ -299,6 +299,11 @@ partial class App{
   if(mic!=null||busy||configuring)return;
   DiscoverAtStartup();RenderModels();modelUpdates.Start();
  }
+ void RefreshModelIndex(){
+  nextIndex=DateTime.MinValue;
+  DiscoverAtStartup(true);
+  RenderModels();
+ }
  void RenderModels(){
   var rows=available.Where(c=>c.Kind!=3||File.Exists(c.Model)).ToList();
   var active=ForMode(style.SelectedIndex);
@@ -316,16 +321,24 @@ partial class App{
    titles.Add("Поиск локальных моделей"+dots+"    "+searchTime.Elapsed.ToString(@"mm\:ss"));
   }else if(scanError||!indexed){
    titles.Add("Повторить поиск локальных моделей");
-   invoke=()=>{nextIndex=DateTime.MinValue;DiscoverAtStartup();RenderModels();};
+   invoke=RefreshModelIndex;
   }else if(rows.Count==0){
    titles.Add(OfferLabel());
    var qwen=Estimate(new EngineConfig{Kind=3,Model=QwenFile,Bytes=QwenSize,Candidate=true});
    if(qwen==Fit.Low)details.Add("Памяти для запуска может не хватить");
    invoke=DownloadQwen;
-  }else special=-1;
+  }else{
+   titles.Add("Обновить список моделей");
+   invoke=RefreshModelIndex;
+  }
+  int refreshRow=-2;
+  if(!downloading&&!indexing&&!scanError&&indexed&&rows.Count==0){
+   refreshRow=titles.Count;
+   titles.Add("Обновить список моделей");
+  }
   titles.Add("Без ИИ");
   DynamicMenu.LiveList((Soft)engines,titles.ToArray(),active.Kind==0?titles.Count-1:rows.FindIndex(c=>c.Key()==active.Key()),
-   i=>{if(i<rows.Count)SelectModel(rows[i]);else{if(downloading)activateDownload=false;SelectModel(new EngineConfig());}},special,invoke,details.ToArray(),best==null?-1:rows.IndexOf(best));
+   i=>{if(i==refreshRow)RefreshModelIndex();else if(i<rows.Count)SelectModel(rows[i]);else{if(downloading)activateDownload=false;SelectModel(new EngineConfig());}},special,invoke,details.ToArray(),best==null?-1:rows.IndexOf(best));
  }
  void SelectModel(EngineConfig choice){
   if(configuring||busy||opening||mic!=null)return;

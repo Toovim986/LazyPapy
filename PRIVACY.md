@@ -11,7 +11,7 @@ LazyPapy sends keystrokes to the focused Windows field when dictation ends. Chec
 ## Connections
 
 - The two built-in dictation modes work without an internet connection.
-- Local discovery checks model folders, installed tools and loopback endpoints on ports 11434, 1234, 8080 and 1337, plus configured local endpoints. It requests model metadata without sending your transcript or API key. It does not scan every drive.
+- Local discovery checks model folders, installed tools and loopback endpoints on ports 11434, 1234, 8080 and 1337, plus configured local endpoints. It requests model metadata without sending your transcript or API key. On first use, once a day while active and on manual refresh, LazyPapy also searches accessible folders on fixed local drives for GGUF files. It skips common system folders and reparse points. It reads model headers and stores matching file paths locally in `model-index.json` in the application folder. This index stays on your computer. Discovery does not load a model for inference.
 - Downloading the optional model contacts Hugging Face and its file hosting infrastructure. The download starts only when requested.
 - A local GGUF runs through a bundled llama.cpp server on the loopback interface. Other local servers are separate applications and may use remote services.
 - Model-assisted actions send text and instructions to the selected model. If you enable a cloud API, that provider receives text and may bill your account. The model check uses a short test prompt. Review the provider’s retention policy before using it with private material.

@@ -5,9 +5,9 @@
 Press F8, say a sentence, and press F8 again. Your words appear at the cursor.</p>
 
 <p align="center">
-  <a href="https://github.com/Toovim986/LazyPapy/releases/latest/download/LazyPapy-Core-1.3.0-Setup-x64.exe"><strong>Download for Windows x64</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/Toovim986/LazyPapy/releases/latest/download/LazyPapy-Core-1.3.1-Setup-x64.exe"><strong>Download for Windows x64</strong></a> &nbsp; · &nbsp;
   <a href="https://toovim986.github.io/LazyPapy/LazyPapy.pdf"><strong>Quick guide (PDF, Russian)</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.0">Release notes &amp; checksum</a> &nbsp; · &nbsp;
+  <a href="https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.1">Release notes &amp; checksum</a> &nbsp; · &nbsp;
   <a href="PRIVACY.md">Privacy</a> &nbsp; · &nbsp;
   <a href="BUILDING.md">Build from source</a>
 </p>
@@ -20,7 +20,7 @@ The desktop interface is currently in Russian. The installer offers English and 
 
 ## Your first sentence
 
-1. Install [LazyPapy Core 1.3.0](https://github.com/Toovim986/LazyPapy/releases/download/v1.3.0/LazyPapy-Core-1.3.0-Setup-x64.exe) on Windows 10 (1809 or later) or Windows 11, x64, with .NET Framework 4.8. The installer is unsigned. [Verify the download](#verify-the-download) before running it.
+1. Install [LazyPapy Core 1.3.1](https://github.com/Toovim986/LazyPapy/releases/download/v1.3.1/LazyPapy-Core-1.3.1-Setup-x64.exe) on Windows 10 (1809 or later) or Windows 11, x64, with .NET Framework 4.8. The installer is unsigned. [Verify the download](#verify-the-download) before running it.
 2. Open the bottom-left menu, **Русский**, and choose **English** for English speech. For a mix of languages, choose **Русский + English**.
 3. Click inside a blank document in Notepad. Tap **F8**, wait for the waveform, and say “Let’s move the meeting to Friday.”
 4. Tap **F8** again to insert the text. You can also hold the shortcut while speaking and release it to finish. **Esc** cancels the recording.
@@ -55,16 +55,17 @@ The first two modes are included. The last three appear after you connect a comp
 
 Open **Без ИИ** (“No AI”) to see the local search. Models appear as they are found. **Рекомендуется** is a suggestion based on available hardware, model size and any manual checks in the current session. It does not change your selection.
 
+- Open **Без ИИ** to watch the search. LazyPapy checks known locations first, then looks for GGUF language models on fixed local drives in the background. Results appear as they are found. Choose **Обновить список моделей** (Refresh model list) to search again after adding a model.
 - Select a local GGUF, Ollama or LM Studio model. For other folders or endpoints, open the gear → **Модели и API**.
 - If no compatible models are found, the menu offers [Qwen3 4B](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) as an optional **2.5 GB** download. Click the progress row to pause or continue. LazyPapy checks the file’s SHA-256 before connecting it.
 - A configured cloud provider receives transcript text for model-assisted modes. Local servers can also relay requests. See [data flow and storage](PRIVACY.md).
 
 ## Verify the download
 
-Download both the installer and **SHA256SUMS.txt** from the [same release](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.0). Run this in the download folder in PowerShell.
+Download both the installer and **SHA256SUMS.txt** from the [same release](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.1). Run this in the download folder in PowerShell.
 
 ```powershell
-Get-FileHash .\LazyPapy-Core-1.3.0-Setup-x64.exe -Algorithm SHA256
+Get-FileHash .\LazyPapy-Core-1.3.1-Setup-x64.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

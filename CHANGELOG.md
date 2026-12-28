@@ -1,5 +1,11 @@
 # Release history
 
+## [1.3.1](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.1)
+
+- Find local GGUF language models outside default folders on fixed drives.
+- Show results during the search and recheck saved paths on later launches.
+- Use **Обновить список моделей** to refresh the index from the model menu.
+
 ## [1.3.0](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.0)
 
 - Dictate English, Russian and mixed speech into a focused Windows text field with F8 or a custom shortcut.

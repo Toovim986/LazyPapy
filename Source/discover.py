@@ -177,7 +177,79 @@ def model_name(file,tags):
         if len(parts)==2:
             variant=re.sub('_RCO$','',parts[1],flags=re.I).replace('-',' ')
             return parts[0].replace('-',' ')+' · '+variant
-    return tags.get('general.name') or file.stem
+    name=tags.get('general.name')
+    return file.stem if not name or name.lower() in ('final','model') else name
+
+def fixed_roots():
+    kernel=c.windll.kernel32
+    mask=kernel.GetLogicalDrives()
+    for i in range(26):
+        if mask & (1<<i):
+            drive=chr(65+i)+':'+os.sep
+            if kernel.GetDriveTypeW(drive)==3:
+                yield Path(drive)
+
+def disk_files(roots):
+    skip={'windows','$recycle.bin','system volume information','node_modules','.git',
+          'winsxs','windowsapps','installer','__pycache__','.venv','package cache'}
+    users=HOME.parent
+    pending=list(roots)
+    while pending:
+        parent=pending.pop()
+        try:
+            with os.scandir(parent) as entries:
+                for entry in entries:
+                    try:
+                        name=entry.name.lower()
+                        if entry.is_dir(follow_symlinks=False):
+                            if name in skip:continue
+                            if parent==users and Path(entry.path)!=HOME and name!='public':continue
+                            if entry.stat(follow_symlinks=False).st_file_attributes & 0x1400:continue
+                            pending.append(Path(entry.path))
+                        elif name.endswith('.gguf') and entry.is_file(follow_symlinks=False):
+                            if not entry.stat(follow_symlinks=False).st_file_attributes & 0x1400:
+                                yield Path(entry.path)
+                    except OSError:continue
+        except OSError:continue
+
+def text_model(file):
+    # GGUF is also used for speech, vision projectors and tiny test fixtures.
+    try:
+        if file.stat().st_size<16*1024*1024:return False
+        tags=metadata(file)
+        arch=tags['general.architecture'].lower()
+        return (usable(file.stem) and usable(tags.get('general.name',file.stem))
+                and not re.search('bert|audio|gigaam|parakeet|silero|zonos|mossdual|whisper|clip|wav2vec|tts|vocod|vision',arch)
+                and not re.search(r'-(?!0*1-of-)\d+-of-\d+$',file.stem)
+                and any(k.endswith('.block_count') for k in tags))
+    except Exception:return False
+
+def indexed_files(refresh):
+    import time
+    roots=list(fixed_roots())
+    cache=ROOT/'model-index.json'
+    recent=False
+    try:
+        index=json.loads(cache.read_text('utf8'))
+        recent=not refresh and 0<=time.time()-index['time']<86400 and index['roots']==list(map(str,roots))
+        for name in index['files']:
+            file=Path(name)
+            if not file.is_absolute() or Path(file.anchor) not in roots or '..' in file.parts or file.suffix.lower()!='.gguf':continue
+            if file.is_file() and not file.stat().st_file_attributes & 0x1400 and text_model(file):
+                yield file
+            else:recent=False
+    except (OSError,ValueError,TypeError,KeyError):recent=False
+    if recent:return
+    found=[]
+    for file in disk_files(roots):
+        if text_model(file):
+            found.append(str(file))
+            yield file
+    try:
+        tmp=cache.with_suffix('.tmp')
+        tmp.write_text(json.dumps(dict(time=time.time(),roots=list(map(str,roots)),files=found)),'utf8')
+        tmp.replace(cache)
+    except OSError:pass
 
 def scan(request, notify=None):
     report=hardware()
@@ -199,11 +271,8 @@ def scan(request, notify=None):
         def add(model):
             rows.append(model)
             if notify and model['Candidate']:notify(model)
-        for folder in dict.fromkeys(folders):
-            if not folder.is_dir():
-                if folder!=ROOT/'packs/ai':notes.append('Папка недоступна: '+str(folder))
-                continue
-            for file in sorted(model_files(folder,notes)):
+        def inspect(files):
+            for file in files:
                 if file in seen or not usable(file.stem):continue
                 seen.add(file)
                 try:
@@ -213,6 +282,11 @@ def scan(request, notify=None):
                     stat=file.stat()
                     add(item(3,str(file),str(name)[:160],stat.st_size,'','Установлена' if can_run else 'Нужен llama.cpp',can_run,stat.st_mtime_ns))
                 except Exception:notes.append('Не удалось прочитать GGUF: '+file.name)
+        for folder in dict.fromkeys(folders):
+            if not folder.is_dir():
+                if folder!=ROOT/'packs/ai':notes.append('Папка недоступна: '+str(folder))
+                continue
+            inspect(sorted(model_files(folder,notes)))
         for (kind,base),job in jobs.items():
             try:
                 for model in job.result():add(model)
@@ -221,6 +295,8 @@ def scan(request, notify=None):
                 if base in ('http://127.0.0.1:11434/v1','http://127.0.0.1:1234/v1'):
                     try:rows.extend(offline(kind,base))
                     except OSError:pass
+        if request.get('IndexDisks'):
+            inspect(indexed_files(request.get('Refresh',False)))
     return report
 
 if __name__=='__main__':

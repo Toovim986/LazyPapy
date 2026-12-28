@@ -25,3 +25,26 @@ with tempfile.TemporaryDirectory() as folder:
         assert len(report['Notices'])==1 and 'broken.gguf' in report['Notices'][0]
 print('OK: nested folders, unicode, duplicates, variants, invalid GGUF, projector, local endpoint')
 
+# The first scan indexes custom paths. Later scans reuse valid entries, but
+# manual refresh and removal of a cached file must trigger another traversal.
+with tempfile.TemporaryDirectory() as folder:
+    root=Path(folder)
+    nested=root/'custom'/'Модели'
+    nested.mkdir(parents=True)
+    file=nested/'model.gguf'
+    file.write_bytes(header)
+    ctx=scan.__globals__
+    with patch.dict(ctx,ROOT=root,hardware=dict,server=lambda *a:[],fixed_roots=lambda:[Path(root.anchor)],text_model=lambda p:True):
+        with patch.dict(ctx,disk_files=lambda roots:[file]):
+            report=scan(dict(IndexDisks=True))
+            assert [r['Model'] for r in report['Models']]==[str(file)]
+        with patch.dict(ctx,disk_files=lambda roots:1/0):
+            assert len(scan(dict(IndexDisks=True))['Models'])==1
+        other=nested/'other.gguf'
+        other.write_bytes(header)
+        with patch.dict(ctx,disk_files=lambda roots:[file,other]):
+            assert len(scan(dict(IndexDisks=True,Refresh=True))['Models'])==2
+        file.unlink()
+        with patch.dict(ctx,disk_files=lambda roots:[other]):
+            assert len(scan(dict(IndexDisks=True))['Models'])==1
+print('OK: custom paths, cached results, forced refresh, removed model')

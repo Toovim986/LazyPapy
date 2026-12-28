@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppId=LazyPapyCore-Desktop-x64
 AppName=LazyPapy Core
-AppVersion=1.3.0
+AppVersion=1.3.1
 AppPublisher=LazyPapy
 AppPublisherURL=https://github.com/Toovim986/LazyPapy
 AppSupportURL=https://github.com/Toovim986/LazyPapy/issues
@@ -15,9 +15,9 @@ WizardStyle=modern
 SetupIconFile=lazypapy.ico
 DisableProgramGroupPage=yes
 DisableWelcomePage=no
-UsePreviousAppDir=no
+UsePreviousAppDir=yes
 OutputDir=..\..\release
-OutputBaseFilename=LazyPapy-Core-1.3.0-Setup-x64
+OutputBaseFilename=LazyPapy-Core-1.3.1-Setup-x64
 UninstallDisplayIcon={app}\LazyPapyCore.exe
 Compression=lzma2/fast
 SolidCompression=yes
@@ -31,7 +31,7 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 [Files]
-Source: "..\*"; DestDir: "{app}"; Excludes: "dictionary.txt,preferences.txt,profiles.tsv,engine.json,engine.json.tmp,*.gguf,*.part,__pycache__,*.pyc,*.log,*.wav,*.pdb,*.lib,*.exp,unins*,packs\ai\*"; Flags: ignoreversion recursesubdirs
+Source: "..\*"; DestDir: "{app}"; Excludes: "dictionary.txt,preferences.txt,profiles.tsv,engine.json,engine.json.tmp,model-index.*,*.gguf,*.part,__pycache__,*.pyc,*.log,*.wav,*.pdb,*.lib,*.exp,unins*,packs\ai\*"; Flags: ignoreversion recursesubdirs
 Source: "..\dictionary.txt"; DestDir: "{app}"; Flags: onlyifdoesntexist uninsneveruninstall
 [Icons]
 Name: "{userprograms}\LazyPapy Core"; Filename: "{app}\LazyPapyCore.exe"; WorkingDir: "{app}"
@@ -39,6 +39,8 @@ Name: "{userdesktop}\LazyPapy Core"; Filename: "{app}\LazyPapyCore.exe"; Working
 [Run]
 Filename: "{app}\LazyPapyCore.exe"; Description: "{cm:LaunchProgram,LazyPapy Core}"; Flags: nowait postinstall skipifsilent
 [UninstallDelete]
+Type: files; Name: "{app}\model-index.json"
+Type: files; Name: "{app}\model-index.tmp"
 Type: files; Name: "{app}\engine.json"
 Type: files; Name: "{app}\preferences.txt"
 [Code]
