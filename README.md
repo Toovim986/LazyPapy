@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/logo.png" width="82" alt="LazyPapy"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="docs/logo.png"><img src="docs/logo-white.svg" width="82" height="82" alt="LazyPapy"></picture></p>
 
 <h1 align="center">LazyPapy</h1>
 <p align="center"><strong>Dictate into the Windows app you already use.</strong><br>
