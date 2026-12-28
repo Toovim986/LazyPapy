@@ -6,6 +6,7 @@ Press F8, say a sentence, and press F8 again. Your words appear at the cursor.</
 
 <p align="center">
   <a href="https://github.com/Toovim986/LazyPapy/releases/latest/download/LazyPapy-Core-1.3.0-Setup-x64.exe"><strong>Download for Windows x64</strong></a> &nbsp; · &nbsp;
+  <a href="https://toovim986.github.io/LazyPapy/LazyPapy.pdf"><strong>Quick guide (PDF, Russian)</strong></a> &nbsp; · &nbsp;
   <a href="https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.0">Release notes &amp; checksum</a> &nbsp; · &nbsp;
   <a href="PRIVACY.md">Privacy</a> &nbsp; · &nbsp;
   <a href="BUILDING.md">Build from source</a>
