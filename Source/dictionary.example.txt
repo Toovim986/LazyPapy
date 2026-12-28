@@ -1,0 +1,2 @@
+# Add one substitution per line. Remove the leading # to enable the example.
+#лейзи папи=LazyPapy

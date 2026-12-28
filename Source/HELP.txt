@@ -1,0 +1,40 @@
+LazyPapy Core 1.3.0  |  Windows 10/11 x64
+
+FIRST DICTATION
+Open Notepad and click where you want the words to appear. Press F8, wait for
+the microphone, speak, then press F8 again. You can also hold F8 to talk.
+Escape cancels recording. If insertion fails, click the notification and copy
+the text from the bubble. Closing the main window keeps LazyPapy in the tray.
+Right-click its tray icon and choose “Выйти полностью” to quit.
+
+The interface is in Russian. Click the language button for Русский (Russian),
+Русский + English (mixed) or English. Click the shortcut to assign another key.
+Open the gear to select a microphone, edit your dictionary or adjust playback.
+By default, system output is muted during dictation. Choose “Без изменений”
+under “Звук при диктовке” to leave it unchanged.
+
+MODES
+Дословно — Verbatim transcript.
+Грамотно — Local Russian punctuation and dictionary substitutions.
+Редактор — Model-assisted editing.
+English — Translate the transcript into English after recording.
+ЦСЯ — Experimental Church Slavonic translation. Review before insertion.
+
+Click the waveform to see the transcript. Click the mode name to switch.
+The white stop button finishes recording. The small cross cancels it.
+
+OPTIONAL MODELS
+Open “Без ИИ” to see local models. If none are available, you can choose
+to download Qwen3 4B (about 2.5 GB). Click the progress row to pause or
+resume. A verified model connects automatically. The size of the file is
+not the same as the memory needed to run it.
+
+Settings → Модели и API opens advanced settings. A local server may forward
+requests elsewhere. An approved cloud provider receives transcript text for
+model-assisted modes and may charge for use. Remove stored connections in
+advanced settings. Selecting “Без ИИ” alone does not delete credentials.
+
+Project and instructions: https://github.com/Toovim986/LazyPapy
+Privacy: https://github.com/Toovim986/LazyPapy/blob/main/PRIVACY.md
+Support: https://github.com/Toovim986/LazyPapy/issues
+See THIRD_PARTY.md and LICENSE.txt for component credits and licensing.

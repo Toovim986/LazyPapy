@@ -1,0 +1,17 @@
+LazyPapy Core 1.3.0 • Building on Windows x64
+
+The source is included with the installer. To rebuild with the packaged runtime,
+copy the installation to a writable staging directory. From its Source folder
+run .\build.ps1 in PowerShell. This compiles the WinForms executable with the
+.NET Framework 4.8 compiler and copies the Python workers to the parent folder.
+
+To rebuild the TinyASR library, install Rust with the stable x86_64-pc-windows-gnu
+toolchain and MinGW. From Source, run
+
+cargo +stable-x86_64-pc-windows-gnu build --manifest-path tinyasr/Cargo.toml --release --features c-api --locked --target-dir "$env:TEMP\LazyPapyRust"
+Copy-Item "$env:TEMP\LazyPapyRust\release\tinyasr.dll" ..
+
+To package a clean staging tree, use Inno Setup 6.4.3 with English and Russian
+language files, then run ISCC.exe setup.iss. Use a clean runtime without local
+preferences, custom dictionary entries, API settings, private files or GGUFs.
+See https://github.com/Toovim986/LazyPapy/blob/main/BUILDING.md

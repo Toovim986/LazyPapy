@@ -1,0 +1,11 @@
+# Release history
+
+## [1.3.0](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.0)
+
+- Dictate English, Russian and mixed speech into a focused Windows text field with F8 or a custom shortcut.
+- Preview a phrase from the compact recorder and recover it from the notification when insertion fails.
+- Use offline Russian punctuation, dictionary replacements, optional editing and translation.
+- Discover local models, compare memory estimates and optionally download a verified Qwen3 4B GGUF.
+- Customize the avatar, microphone, recording shortcut, motion and playback behavior.
+
+The interface is in Russian. Church Slavonic translation is experimental. The Windows installer is unsigned.
