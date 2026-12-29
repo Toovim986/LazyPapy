@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppId=LazyPapyCore-Desktop-x64
 AppName=LazyPapy Core
-AppVersion=1.3.1
+AppVersion=1.3.2
 AppPublisher=LazyPapy
 AppPublisherURL=https://github.com/Toovim986/LazyPapy
 AppSupportURL=https://github.com/Toovim986/LazyPapy/issues
@@ -17,7 +17,7 @@ DisableProgramGroupPage=yes
 DisableWelcomePage=no
 UsePreviousAppDir=yes
 OutputDir=..\..\release
-OutputBaseFilename=LazyPapy-Core-1.3.1-Setup-x64
+OutputBaseFilename=LazyPapy-Core-1.3.2-Setup-x64
 UninstallDisplayIcon={app}\LazyPapyCore.exe
 Compression=lzma2/fast
 SolidCompression=yes

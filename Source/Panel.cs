@@ -170,10 +170,22 @@ partial class App{
   playbackMode=At(settings,14,3,2);
   Preferences();
   foreach(Control c in Controls)if(c!=dock)c.MouseDown+=(s,e)=>dock.Collapse();
-  foreach(var c in new[]{output,style,sources})c.SelectedIndexChanged+=(s,e)=>{Save();if(c==style&&mic!=null&&!busy&&style.SelectedIndex>=0)bubble.SelectOutput(style.SelectedIndex);if(c==style)RefreshBadge();if(c==style)tip.Text=style.SelectedIndex==4?"ЦСЯ — экспериментальный черновик. Проверьте текст перед вставкой.":"";};
-  style.SelectedIndexChanged+=(s,e)=>UpdateMode();
+  output.SelectedIndexChanged+=(s,e)=>Save();
+  sources.SelectedIndexChanged+=(s,e)=>Save();
+  // Both panels use the same selection, including when another app has focus.
+  bubble.SelectOutput=i=>{
+   if(i>=0&&i<style.Items.Count)style.SelectedIndex=i;
+  };
+  style.SelectedIndexChanged+=(s,e)=>{
+   int i=style.SelectedIndex;
+   if(i<0)return; // SetEngine clears the list before rebuilding it.
+   mode=i;
+   bubble.StyleName=styles[i];
+   rev++;lastPreview="";bubble.converted="";bubble.Invalidate();
+   Save();RefreshBadge();UpdateMode();
+   if(mic==null)tip.Text=i==4?"ЦСЯ — экспериментальный черновик. Проверьте текст перед вставкой.":"";
+  };
   UpdateMode();
-  bubble.SelectOutput=i=>{mode=i;RefreshBadge(i);bubble.StyleName=styles[i];rev++;lastPreview="";bubble.converted="";bubble.Invalidate();};
   bubble.Done=()=>{if(mic!=null&&!busy)Stop();};
   bubble.Abort=()=>{if(opening){abortOpen=true;return;}if(finishingSpeech){discardResult=true;bubble.line="Отменено";bubble.Invalidate();}else if(mic!=null&&!busy)Cancel("Отменено",Mood.Idle);};
   var help=new ToolTip{AutoPopDelay=9000};

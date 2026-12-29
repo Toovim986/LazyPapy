@@ -1,6 +1,6 @@
 # Building LazyPapy Core on Windows
 
-The repository contains the Windows application, Python workers, native TinyASR source, setup recipe and artwork. The prebuilt third-party runtime and model data are distributed in the [Windows release](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.1). A GitHub source ZIP alone is insufficient to run dictation.
+The repository contains the Windows application, Python workers, native TinyASR source, setup recipe and artwork. The prebuilt third-party runtime and model data are distributed in the [Windows release](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.2). A GitHub source ZIP alone is insufficient to run dictation.
 
 ## Rebuild the desktop app
 

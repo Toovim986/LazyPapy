@@ -91,7 +91,6 @@ partial class App{
   enterAt=now;waitingSwitch=!twice;
   int next=twice?1:mode==3?4:mode==4?1:3;
   bubble.SelectOutput(next);
-  if(target==Handle)style.SelectedIndex=next;
  }
  void ReleaseSwitch(){
   Input.UnregisterHotKey(Handle,9);if(switchKey)Input.UnregisterHotKey(Handle,8);switchKey=false;waitingSwitch=false;

@@ -5,9 +5,9 @@
 Press F8, say a sentence, and press F8 again. Your words appear at the cursor.</p>
 
 <p align="center">
-  <a href="https://github.com/Toovim986/LazyPapy/releases/latest/download/LazyPapy-Core-1.3.1-Setup-x64.exe"><strong>Download for Windows x64</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/Toovim986/LazyPapy/releases/latest/download/LazyPapy-Core-1.3.2-Setup-x64.exe"><strong>Download for Windows x64</strong></a> &nbsp; · &nbsp;
   <a href="https://toovim986.github.io/LazyPapy/LazyPapy.pdf"><strong>Quick guide (PDF, Russian)</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.1">Release notes &amp; checksum</a> &nbsp; · &nbsp;
+  <a href="https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.2">Release notes &amp; checksum</a> &nbsp; · &nbsp;
   <a href="PRIVACY.md">Privacy</a> &nbsp; · &nbsp;
   <a href="BUILDING.md">Build from source</a>
 </p>
@@ -20,7 +20,7 @@ The desktop interface is currently in Russian. The installer offers English and 
 
 ## Your first sentence
 
-1. Install [LazyPapy Core 1.3.1](https://github.com/Toovim986/LazyPapy/releases/download/v1.3.1/LazyPapy-Core-1.3.1-Setup-x64.exe) on Windows 10 (1809 or later) or Windows 11, x64, with .NET Framework 4.8. The installer is unsigned. [Verify the download](#verify-the-download) before running it.
+1. Install [LazyPapy Core 1.3.2](https://github.com/Toovim986/LazyPapy/releases/download/v1.3.2/LazyPapy-Core-1.3.2-Setup-x64.exe) on Windows 10 (1809 or later) or Windows 11, x64, with .NET Framework 4.8. The installer is unsigned. [Verify the download](#verify-the-download) before running it.
 2. Open the bottom-left menu, **Русский**, and choose **English** for English speech. For a mix of languages, choose **Русский + English**.
 3. Click inside a blank document in Notepad. Tap **F8**, wait for the waveform, and say “Let’s move the meeting to Friday.”
 4. Tap **F8** again to insert the text. You can also hold the shortcut while speaking and release it to finish. **Esc** cancels the recording.
@@ -47,6 +47,8 @@ The desktop interface is currently in Russian. The installer offers English and 
 | English | Translate | Translates the finished transcript into English. |
 | ЦСЯ | Church Slavonic | Creates an experimental draft in the Russian recension for review. |
 
+Choose a mode in the compact recorder or main window. LazyPapy remembers your last selection for the next dictation, even after a restart.
+
 The first two modes are included. The last three appear after you connect a compatible language model. **English** in the language picker means *listen in English*. **English** in the mode bar means *translate into English*.
 
 <p align="center"><img src="docs/window.png" width="530" alt="LazyPapy main window with the Lamb avatar, two offline modes and shortcut selector"></p>
@@ -62,10 +64,10 @@ Open **Без ИИ** (“No AI”) to see the local search. Models appear as the
 
 ## Verify the download
 
-Download both the installer and **SHA256SUMS.txt** from the [same release](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.1). Run this in the download folder in PowerShell.
+Download both the installer and **SHA256SUMS.txt** from the [same release](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.2). Run this in the download folder in PowerShell.
 
 ```powershell
-Get-FileHash .\LazyPapy-Core-1.3.1-Setup-x64.exe -Algorithm SHA256
+Get-FileHash .\LazyPapy-Core-1.3.2-Setup-x64.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
