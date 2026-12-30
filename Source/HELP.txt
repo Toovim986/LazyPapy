@@ -1,13 +1,20 @@
-LazyPapy Core 1.3.3  |  Windows 10/11 x64
+LazyPapy Core 1.3.4  |  Windows 10/11 x64
 
 FIRST DICTATION
 Press F8, wait for the waveform and speak. You can switch chats or windows.
 Click where the words should appear, then press F8 again. If you hold F8
 while talking, release it to finish. Escape cancels the recording.
 
-Keep the field focused until your words appear. If LazyPapy cannot find
-an editable field or detects a change after you stop, click the notification
-to open the phrase and copy it. Closing the main window keeps LazyPapy in the tray.
+Keep the field focused until your words appear. If insertion fails, LazyPapy
+copies the phrase to the Windows clipboard by default, replacing its contents.
+Click a text field and press Ctrl+V. If the clipboard is busy, click the
+notification to open the phrase and copy it manually.
+
+To disable automatic copying, open the gear and clear the checkbox
+“Заменять содержимое буфера обмена, если вставка не удалась”.
+Successful insertion and cancellation leave the clipboard unchanged.
+
+Closing the main window keeps LazyPapy in the tray.
 Right-click its tray icon and choose “Выйти полностью” to quit.
 
 The interface is in Russian. Click the language button for Русский (Russian),

@@ -134,27 +134,30 @@ partial class App{
  void Preferences(){
   settingsPanel=Place(new Panel{BackColor=PaintKit.Paper,Visible=false},16,58,588,260);
   var p=settingsPanel;
-  var title=Caption("Микрофон",33,68,320,28,12,true);
-  var pick=Pick(sources,33,99,548);
-  dot.Top=143;editProfile.Top=271;
+  var title=Caption("Микрофон",33,61,320,24,12,true);
+  var pick=Pick(sources,33,87,548);
+  dot.Top=128;editProfile.Top=271;
   var dict=ActionButton("Словарь",33,271,168,false,()=>System.Diagnostics.Process.Start("notepad.exe","dictionary.txt"));
   var done=ActionButton("Готово",413,271,168,true,()=>{p.Hide();wave.Show();box.Focus();});
-  var effect=Place(new CheckBox{Text="Анимация",Checked=PaintKit.Effects},246,143,108,32);
+  var effect=Place(new CheckBox{Text="Анимация",Checked=PaintKit.Effects},246,128,108,32);
   var sets=Mascot.SetNames;
-  var stickerPicker=Place(new Soft{Text=sets[wave.mascot.SelectedRow],AvatarRow=wave.mascot.SelectedRow,arrow=true,AccessibleName="Выбрать аватар",AccessibleRole=AccessibleRole.ButtonDropDown},356,143,225,34);
+  var stickerPicker=Place(new Soft{Text=sets[wave.mascot.SelectedRow],AvatarRow=wave.mascot.SelectedRow,arrow=true,AccessibleName="Выбрать аватар",AccessibleRole=AccessibleRole.ButtonDropDown},356,127,225,34);
   stickerPicker.Click+=(s,e)=>DynamicMenu.Open(stickerPicker,sets,wave.mascot.SelectedRow,i=>{
    wave.mascot.SelectedRow=i;stickerPicker.AvatarRow=i;stickerPicker.Text=sets[i];wave.Invalidate();Save();
   });
   effect.CheckedChanged+=(s,e)=>{PaintKit.Effects=effect.Checked;status.Run();Save();};
-  second.Text="Enter меняет язык при диктовке с ИИ";Place(second,33,181,355,32);
-  var advanced=ActionButton("Модели и API",397,180,184,false,()=>Manage(engine));
-  var audioTitle=Caption("Звук при диктовке",33,222,246,34,11,false);
+  second.Text="Enter меняет язык при диктовке с ИИ";Place(second,33,165,355,32);
+  var advanced=ActionButton("Модели и API",397,163,184,false,()=>Manage(engine));
+  copyOnFailure.Text="Заменять содержимое буфера обмена, если вставка не удалась";
+  Place(copyOnFailure,33,199,548,30);
+  copyOnFailure.CheckedChanged+=(s,e)=>Save();
+  var audioTitle=Caption("Звук при диктовке",33,230,246,34,11,false);
   string[] modes={"Без изменений","Приглушить до 10%","Полная тишина"};
-  var audio=Place(new Soft{Text=modes[playbackMode],arrow=true,AccessibleName="Звук при диктовке"},298,222,283,34);
+  var audio=Place(new Soft{Text=modes[playbackMode],arrow=true,AccessibleName="Звук при диктовке"},298,230,283,34);
   audio.Click+=(s,e)=>DynamicMenu.Open(audio,modes,playbackMode,i=>{
    playbackMode=i;audio.Text=modes[i];Save();
   });
   second.CheckedChanged+=(s,e)=>Save();
-  foreach(var c in new Control[]{title,pick,dict,done,editProfile,dot,effect,stickerPicker,second,advanced,audioTitle,audio}){int x=c.Left-p.Left,y=c.Top-p.Top;c.Parent=p;c.Location=new Point(x,y);}
+  foreach(var c in new Control[]{title,pick,dict,done,editProfile,dot,effect,stickerPicker,second,advanced,copyOnFailure,audioTitle,audio}){int x=c.Left-p.Left,y=c.Top-p.Top;c.Parent=p;c.Location=new Point(x,y);}
  }
 }

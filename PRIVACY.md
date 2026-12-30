@@ -8,7 +8,9 @@ The current transcript and the most recent phrase associated with a notification
 
 Choose the destination before you stop speaking. LazyPapy checks keyboard focus when you stop recording and again before it sends keystrokes. For custom editors it uses Windows UI Automation locally to check the identity and editability of the focused control. It does not request the text of the field. If a chat app reuses the same editor for multiple conversations, Windows may not report a change. Keep the intended chat open until your words appear.
 
-The destination app may save what you dictate. Copying a phrase explicitly places it on the Windows clipboard, where clipboard history or sync settings may apply.
+The destination app may save what you dictate. If insertion fails, LazyPapy automatically copies the phrase to the Windows clipboard, replacing the previous contents. **This is on by default, including after an upgrade.** To disable it, open Settings and clear **Заменять содержимое буфера обмена, если вставка не удалась**. Your choice persists across restarts.
+
+Windows clipboard history, device sync and other apps with clipboard access may retain copied text. This applies to both manual and automatic copying. Successful insertion, cancelled recordings and drafts awaiting review leave the clipboard unchanged.
 
 ## Connections
 

@@ -1,5 +1,15 @@
 # Release history
 
+## [1.3.4](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.4)
+
+### Added
+
+- When LazyPapy cannot insert a phrase, it now copies the text to the Windows clipboard. Click the intended field and press **Ctrl+V**.
+- The new setting is **on by default**, including after an upgrade. Turn it off in Settings to preserve the previous clipboard contents. LazyPapy remembers your choice.
+- The tray notification confirms a successful copy. If the clipboard is busy, the phrase stays available in LazyPapy.
+
+Successful insertion, cancellation and drafts awaiting review leave the clipboard unchanged.
+
 ## [1.3.3](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.3)
 
 ### Fixed

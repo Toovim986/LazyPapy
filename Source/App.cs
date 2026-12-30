@@ -24,6 +24,8 @@ partial class App:Form {
  TranscriptBox box=new TranscriptBox();
  ComboBox langs=new ComboBox();
  CheckBox dot=new CheckBox();
+ readonly CheckBox copyOnFailure=new CheckBox();
+ Action<string> writeClipboard=Clipboard.SetText;
  ComboBox sources=new ComboBox(); System.Collections.Generic.Dictionary<string,string> inputs=Mic.Inputs(); int key,esc=27;
  bool held,busy,registered,opening,abortOpen; DateTime pressed;
  DateTime started;
@@ -62,7 +64,7 @@ partial class App:Form {
  }
  public App(){
   bubble.mascot=wave.mascot;
-  Text="LazyPapy Core 1.3.3";Font=new Font("Segoe UI",10);ForeColor=ink;BackColor=Color.FromArgb(247,250,249);
+  Text="LazyPapy Core 1.3.4";Font=new Font("Segoe UI",10);ForeColor=ink;BackColor=Color.FromArgb(247,250,249);
   ClientSize=new Size(514,583);FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
   Icon=Theme.AppIcon();tray.Icon=Icon;tray.Text=Text;Design();
   ReadEngine();SetupPanel(File.Exists("preferences.txt")?File.ReadAllLines("preferences.txt"):new string[0]);
@@ -233,7 +235,7 @@ partial class App:Form {
    SetWindowPos(Handle,P.Zero,0,0,0,0,0x0001|0x0002|0x0010);
    Activate();if(box.Visible)box.Focus();
  }
- void Save(){try{File.WriteAllLines("preferences.txt",new[]{codes[langs.SelectedIndex],remote?"DualSuperButton":((Keys)key).ToString(),dot.Checked?"1":"0",sources.Text,"v4",mods.ToString(),output.SelectedIndex.ToString(),style.SelectedIndex.ToString(),smart.Checked?"1":"0",profiles.Checked?"1":"0",second.Checked?"1":"0",PaintKit.Effects?"1":"0","2",wave.mascot.SetIndex.ToString(),playbackMode.ToString()});}catch{status.Text="Настройки не сохранены";}}
+ void Save(){try{File.WriteAllLines("preferences.txt",new[]{codes[langs.SelectedIndex],remote?"DualSuperButton":((Keys)key).ToString(),dot.Checked?"1":"0",sources.Text,"v4",mods.ToString(),output.SelectedIndex.ToString(),style.SelectedIndex.ToString(),smart.Checked?"1":"0",profiles.Checked?"1":"0",second.Checked?"1":"0",PaintKit.Effects?"1":"0","2",wave.mascot.SetIndex.ToString(),playbackMode.ToString(),copyOnFailure.Checked?"1":"0"});}catch{status.Text="Настройки не сохранены";}}
  protected override void WndProc(ref Message m){
   if(m.Msg==0x112 && (m.WParam.ToInt64()&0xfff0)==0xf020){ToTray();return;}
   if(m.Msg==0xFF && (remote||assigning) && dual.Receive(m.LParam))DualPressed();
@@ -304,14 +306,26 @@ partial class App:Form {
    bubble.clock=age.ToString(@"mm\:ss");status.Text="●   Слушаю     "+bubble.clock;bubble.Invalidate();
   }catch(Exception ex){Cancel(ex.Message);}
  }
+ bool TryCopyResult(){
+  if(box.TextLength==0)return false;
+  try{writeClipboard(box.Text);return true;}
+  catch(System.Runtime.InteropServices.ExternalException){return false;}
+ }
+ const string copiedStatus="Текст скопирован · нажмите Ctrl+V";
+ const string clipboardBusy="Буфер обмена занят · фраза в LazyPapy";
  void Cancel(string message,Mood outcome=Mood.Unsure,bool ready=false){RefreshBadge();stream.Finish();record.Text="●";opening=false;ReleaseSwitch();SetLocked(false,outcome);rev++;
   finishingSpeech=false;Input.UnregisterHotKey(Handle,2);
   EndCapture();voice.Reset();bubble.Dismiss();busy=false;
-  sources.Enabled=langs.Enabled=hot.Enabled=true;if(message=="Фраза готова"||message=="Текст введён"||message=="Отменено")BriefStatus(message);else status.Text=message;tip.Text="";
+  sources.Enabled=langs.Enabled=hot.Enabled=true;
+  if(message==copiedStatus||message=="Фраза готова"||message=="Текст введён"||message=="Отменено")BriefStatus(message);
+  else status.Text=message;
+  tip.Text="";
   if((!Visible||ready&&compactCapture)&&message!="Отменено"&&message!="Текст введён"){
    notifiedPhrase=ready?box.Text:null;
-   tray.ShowBalloonTip(2200,ready?(outcome==Mood.Happy?"Фраза готова":message):"LazyPapy Core",
-    ready?"Нажмите, чтобы открыть текст в LazyPapy.":message,ToolTipIcon.Info);
+   string title=ready?(outcome==Mood.Happy?"Фраза готова":message):"LazyPapy Core";
+   string body=ready?"Нажмите, чтобы открыть текст в LazyPapy.":message;
+   if(message==copiedStatus){title="Текст скопирован";body="Выберите поле и нажмите Ctrl+V для вставки.";}
+   tray.ShowBalloonTip(2200,title,body,ToolTipIcon.Info);
   }
  }
  static bool MissingData(string original,string translated){
@@ -346,7 +360,11 @@ partial class App:Form {
    }
    bool ok=await Input.Insert(field,result,()=>discardResult);
    if(discardResult){Cancel("Отменено",Mood.Idle);return;}
-   Cancel(own?"Фраза готова":ok?"Текст введён":"Фраза в LazyPapy Core. Скопируйте её",Mood.Happy,!ok);
+   if(ok){Cancel("Текст введён",Mood.Happy);return;}
+   if(copyOnFailure.Checked){
+    if(TryCopyResult())Cancel(copiedStatus,Mood.Happy,true);
+    else Cancel(clipboardBusy,Mood.Unsure,true);
+   }else Cancel(own?"Фраза готова":"Фраза в LazyPapy Core. Скопируйте её",Mood.Happy,true);
   }catch(Exception ex){Cancel("Не удалось обработать фразу");tip.Text=ex.Message;if(!compactCapture)OpenPanel();}
  }
  protected override void OnFormClosing(FormClosingEventArgs e){

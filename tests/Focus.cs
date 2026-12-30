@@ -23,6 +23,23 @@ sealed class Voice:IDisposable {
 }
 
 partial class App {
+ internal static void CheckClipboardPreference(){
+  using(var app=new App()){
+   app.tray.Visible=false;
+   Require(app.copyOnFailure.Checked,"Default clipboard setting");
+   app.copyOnFailure.Checked=false;
+  }
+  using(var app=new App()){
+   app.tray.Visible=false;
+   Require(!app.copyOnFailure.Checked,"Disabled setting not restored");
+   app.copyOnFailure.Checked=true;
+  }
+  var settings=File.ReadAllLines("preferences.txt");
+  Require(settings[15]=="1","Enabled setting not saved");
+  Array.Resize(ref settings,15);
+  File.WriteAllLines("preferences.txt",settings);
+  Console.WriteLine("OK clipboard setting defaults and persistence");
+ }
  static void Require(bool ok,string message){if(!ok)throw new Exception(message);}
  static void SelectField(Control field){
   var window=field.FindForm();
@@ -46,12 +63,18 @@ partial class App {
   if(afterStop!=null)SelectField(afterStop);
   for(int n=0;busy && n<500;n++)await Task.Delay(20);
   await Task.Delay(100);
+  for(int n=0;inserted && field.Text!=box.Text && n<50;n++)await Task.Delay(20);
   Require(!busy && box.TextLength>10,"No transcript: "+status.Text);
-  if(inserted)Require(field.Text==box.Text && notifiedPhrase==null,"Insertion failed: "+status.Text);
+  if(inserted)Require(field.Text==box.Text && notifiedPhrase==null,"Insertion failed: "+status.Text+" lengths="+field.Text.Length+"/"+box.TextLength);
   else Require(notifiedPhrase==box.Text,"Missing fallback: "+status.Text);
  }
  internal async Task CheckFocus(Form first,string dist){
   tray.Visible=false;remote=true;playbackMode=0;style.SelectedIndex=0;
+  Require(copyOnFailure.Checked,"Old settings should enable copying");
+  var testDir=Environment.CurrentDirectory;
+  string clipboard="original";
+  int writes=0;
+  writeClipboard=text=>{clipboard=text;writes++;};
   Directory.SetCurrentDirectory(dist);
   using(voice=new Voice())
   using(var other=new Form{Text="LazyPapy test B"}){
@@ -80,10 +103,12 @@ partial class App {
    SelectField(button);TickAudio();
    await FinishPhrase(a,true);
    Console.WriteLine("OK returned to first field");
+   Require(writes==0 && clipboard=="original","Successful insertion replaced clipboard");
    a.Clear();
    await StartPhrase(a);
    await FinishPhrase(button,false);
    Require(a.Text=="" && b.Text=="" && button.Text=="No caret","Typed without caret");
+   Require(writes==1 && clipboard==box.Text && status.Text.Contains("Ctrl+V"),"Missing clipboard fallback");
    Console.WriteLine("OK no editor");
    await StartPhrase(a);
    await FinishPhrase(b,false,c);
@@ -93,6 +118,21 @@ partial class App {
    await FinishPhrase(b,false,a);
    Require(a.Text=="" && b.Text=="","Typed in a different field during finalization");
    Console.WriteLine("OK changed field during finalization");
+   Require(writes==3 && clipboard==box.Text,"Missing copy after focus change");
+   Directory.SetCurrentDirectory(testDir);
+   copyOnFailure.Checked=false;
+   Directory.SetCurrentDirectory(dist);
+   await StartPhrase(a);
+   await FinishPhrase(button,false);
+   Require(writes==3 && !status.Text.Contains("Ctrl+V"),"Copied despite opt-out");
+   Directory.SetCurrentDirectory(testDir);
+   copyOnFailure.Checked=true;
+   Directory.SetCurrentDirectory(dist);
+   writeClipboard=text=>{writes++;throw new System.Runtime.InteropServices.ExternalException();};
+   await StartPhrase(a);
+   await FinishPhrase(button,false);
+   Require(writes==4 && status.Text==clipboardBusy && notifiedPhrase==box.Text,"Busy clipboard lost phrase");
+   Console.WriteLine("OK clipboard on/off, success, focus change and busy clipboard");
    b.ReadOnly=true;SelectField(b);
    Require(await Input.CaptureField(first.Handle)==null,"Accepted read-only field");
    Require(await Input.CaptureField(IntPtr.Zero)==null,"Accepted missing window");
@@ -101,8 +141,8 @@ partial class App {
    bubble.Done();
    bubble.Abort();
    for(int n=0;busy && n<500;n++)await Task.Delay(20);
-   Require(!busy && a.Text=="" && notifiedPhrase==null && status.Text=="Отменено","Cancel failed");
-   Console.WriteLine("OK cancel during finalization");
+   Require(!busy && a.Text=="" && writes==4 && notifiedPhrase==null && status.Text=="Отменено","Cancel failed");
+   Console.WriteLine("OK cancel leaves clipboard alone");
   }
   processor.Dispose();tray.Dispose();bubble.Dispose();stream.Dispose();
  }
@@ -113,6 +153,7 @@ class FocusTest {
   Application.EnableVisualStyles();
   string dist=Path.GetFullPath(args[0]);
   Directory.SetCurrentDirectory(AppDomain.CurrentDomain.BaseDirectory);
+  App.CheckClipboardPreference();
   using(var app=new App())using(var first=new Form{Text="LazyPapy test A"}){
    first.Shown+=async (s,e)=>{
     try{await app.CheckFocus(first,dist);}

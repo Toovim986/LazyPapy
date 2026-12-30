@@ -126,16 +126,22 @@ partial class App{
   finally{busy=false;SetLocked(false,outcome);}
  }
  [DllImport("user32")]static extern bool SetForegroundWindow(P h);
+ void ReviewInsertFailed(string message){
+  OpenPanel();
+  if(!copyOnFailure.Checked)status.Text=message;
+  else if(TryCopyResult())BriefStatus(copiedStatus);
+  else status.Text=clipboardBusy;
+ }
  async void Review(){
   if(!reviewing||box.TextLength==0)return;
   var field=reviewTarget;
-  if(!SetForegroundWindow(field.Window)){status.Text="Окно недоступно · скопируйте текст";return;}
+  if(!SetForegroundWindow(field.Window)){ReviewInsertFailed("Окно недоступно · скопируйте текст");return;}
   Func<bool> cancelled=()=>IsDisposed||exitRequested||busy||!reviewing||reviewTarget!=field;
   await Task.Delay(180);
   if(cancelled())return;
   bool ok=await Input.Insert(field,box.Text,cancelled);
   if(cancelled())return;
   if(ok){reviewing=false;BriefStatus("Текст введён");}
-  else{OpenPanel();status.Text="Поле сменилось · скопируйте текст";}
+  else ReviewInsertFailed("Поле сменилось · скопируйте текст");
  }
 }

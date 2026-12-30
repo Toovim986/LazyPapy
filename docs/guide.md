@@ -10,6 +10,7 @@
 | Настройки | Settings, opened with the gear |
 | Микрофон | Microphone input |
 | Словарь | Personal dictionary |
+| Заменять содержимое буфера обмена, если вставка не удалась | Replace the clipboard with the phrase if insertion fails |
 | Без точки в конце | Omit the final period |
 | Модели и API | Advanced model and endpoint settings |
 | Выйти полностью | Quit from the system tray |
@@ -28,7 +29,7 @@ Drag a WAV file onto the main window. Use 16-bit PCM, mono or stereo, with a sam
 
 **No waveform.** Check the microphone selector and Windows microphone access for desktop apps. Confirm that another application has not taken exclusive control of the device.
 
-**The phrase did not appear.** You can change chats or windows while speaking. Click an editable field before you stop and leave it focused until the text appears. If LazyPapy detects a change during processing, it keeps the phrase for you to copy. Click the notification to retrieve it. Some custom editors, protected controls and elevated apps may prevent insertion. Try a regular Notepad window to check.
+**The phrase did not appear.** Keep the intended field focused until the text appears. If you see **Текст скопирован**, click the field and press **Ctrl+V**. By default, a failed insertion replaces the clipboard with your phrase. If automatic copying is off or the clipboard is busy, click the notification to open the phrase and copy it manually. Some custom editors, protected controls and elevated apps may prevent insertion.
 
 **Only two modes appear.** This is expected until a model is connected. Open **Без ИИ**. For a model in a custom folder, use **Модели и API** and **Добавить папку**. For Ollama or LM Studio, start the local server. A recommendation is an estimate. Use **Проверить** for a test request.
 

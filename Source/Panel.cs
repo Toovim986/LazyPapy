@@ -118,8 +118,8 @@ partial class App{
    case 1:Repeat();break;
    case 2:
     if(box.TextLength==0){status.Text="Нет текста для копирования";return;}
-    try{Clipboard.SetText(box.Text);BriefStatus("Текст скопирован");}
-    catch(System.Runtime.InteropServices.ExternalException){status.Text="Буфер обмена занят";}
+    if(TryCopyResult())BriefStatus("Текст скопирован");
+    else status.Text="Буфер обмена занят";
     break;
    case 3:lastRaw="";box.Clear();reviewing=false;ShowMode();break;
    case 4:Review();break;
@@ -168,6 +168,7 @@ partial class App{
   EventHandler positionRecord=(s,e)=>record.Top=tip.Visible&&!string.IsNullOrEmpty(tip.Text)?tip.Bottom:status.Bottom+(int)Math.Round(8*dock.Width/576f);
   tip.VisibleChanged+=positionRecord;tip.TextChanged+=positionRecord;
   playbackMode=At(settings,14,3,2);
+  copyOnFailure.Checked=settings.ElementAtOrDefault(15)!="0";
   Preferences();
   foreach(Control c in Controls)if(c!=dock)c.MouseDown+=(s,e)=>dock.Collapse();
   output.SelectedIndexChanged+=(s,e)=>Save();
