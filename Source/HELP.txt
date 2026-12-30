@@ -1,10 +1,13 @@
-LazyPapy Core 1.3.2  |  Windows 10/11 x64
+LazyPapy Core 1.3.3  |  Windows 10/11 x64
 
 FIRST DICTATION
-Open Notepad and click where you want the words to appear. Press F8, wait for
-the microphone, speak, then press F8 again. You can also hold F8 to talk.
-Escape cancels recording. If insertion fails, click the notification and copy
-the text from the bubble. Closing the main window keeps LazyPapy in the tray.
+Press F8, wait for the waveform and speak. You can switch chats or windows.
+Click where the words should appear, then press F8 again. If you hold F8
+while talking, release it to finish. Escape cancels the recording.
+
+Keep the field focused until your words appear. If LazyPapy cannot find
+an editable field or detects a change after you stop, click the notification
+to open the phrase and copy it. Closing the main window keeps LazyPapy in the tray.
 Right-click its tray icon and choose “Выйти полностью” to quit.
 
 The interface is in Russian. Click the language button for Русский (Russian),

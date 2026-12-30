@@ -1,5 +1,14 @@
 # Release history
 
+## [1.3.3](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.3)
+
+### Fixed
+
+- Switch chats, fields or windows during dictation. LazyPapy now uses the field focused when you stop recording, even if you started without a cursor.
+- Switching windows while the microphone connects no longer cancels the recording.
+- LazyPapy checks the focused editor again before typing. If it detects a different field or cannot identify a writable one, the phrase stays in LazyPapy for copying.
+- Reviewed Church Slavonic drafts now return to the field selected at the end of recording.
+
 ## [1.3.2](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.2)
 
 - Fixed a reset when starting dictation with a hotkey after switching modes in the compact recorder.

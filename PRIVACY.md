@@ -6,7 +6,9 @@ Recording starts when you use the shortcut or click record. TinyASR processes mi
 
 The current transcript and the most recent phrase associated with a notification can remain in memory until replaced or the app exits. Closing the window sends the app to the tray. To end the session, choose **Выйти полностью** in the tray menu.
 
-LazyPapy sends keystrokes to the focused Windows field when dictation ends. Check the target before speaking. The destination app may save what you dictate. Copying a phrase explicitly places it on the Windows clipboard, where clipboard history or sync settings may apply.
+Choose the destination before you stop speaking. LazyPapy checks keyboard focus when you stop recording and again before it sends keystrokes. For custom editors it uses Windows UI Automation locally to check the identity and editability of the focused control. It does not request the text of the field. If a chat app reuses the same editor for multiple conversations, Windows may not report a change. Keep the intended chat open until your words appear.
+
+The destination app may save what you dictate. Copying a phrase explicitly places it on the Windows clipboard, where clipboard history or sync settings may apply.
 
 ## Connections
 

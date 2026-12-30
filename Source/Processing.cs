@@ -52,7 +52,7 @@ partial class App{
  DateTime nextPreview,enterAt;
  bool waitingSwitch;
 
- P reviewTarget,reviewFocus;
+ Input.Field reviewTarget;
  [DllImport("user32")]static extern uint GetWindowThreadProcessId(P h,out int pid);
  [DllImport("user32",CharSet=CharSet.Unicode)]static extern int GetWindowText(P h,StringBuilder name,int n);
  static int At(string[] a,int i,int count,int def){
@@ -125,15 +125,16 @@ partial class App{
   }catch(Exception ex){status.Text="Ошибка обработки";tip.Text=ex.Message;}
   finally{busy=false;SetLocked(false,outcome);}
  }
- void Review(){
-  if(!reviewing||box.TextLength==0)return;
-  if(!SetForegroundWindow(reviewTarget)){status.Text="Окно недоступно · скопируйте текст";return;}
-  InsertReviewed();
- }
  [DllImport("user32")]static extern bool SetForegroundWindow(P h);
- async void InsertReviewed(){
+ async void Review(){
+  if(!reviewing||box.TextLength==0)return;
+  var field=reviewTarget;
+  if(!SetForegroundWindow(field.Window)){status.Text="Окно недоступно · скопируйте текст";return;}
+  Func<bool> cancelled=()=>IsDisposed||exitRequested||busy||!reviewing||reviewTarget!=field;
   await Task.Delay(180);
-  bool ok=Input.Insert(reviewTarget,reviewFocus,box.Text);
+  if(cancelled())return;
+  bool ok=await Input.Insert(field,box.Text,cancelled);
+  if(cancelled())return;
   if(ok){reviewing=false;BriefStatus("Текст введён");}
   else{OpenPanel();status.Text="Поле сменилось · скопируйте текст";}
  }

@@ -1,6 +1,6 @@
 # Building LazyPapy Core on Windows
 
-The repository contains the Windows application, Python workers, native TinyASR source, setup recipe and artwork. The prebuilt third-party runtime and model data are distributed in the [Windows release](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.2). A GitHub source ZIP alone is insufficient to run dictation.
+The repository contains the Windows application, Python workers, native TinyASR source, setup recipe and artwork. The prebuilt third-party runtime and model data are distributed in the [Windows release](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.3). A GitHub source ZIP alone is insufficient to run dictation.
 
 ## Rebuild the desktop app
 
@@ -28,6 +28,10 @@ Copy-Item THIRD_PARTY.md $stage
 ```
 
 Exit any running instance from the tray first. The desktop app uses a single-instance lock. Test discovery with the working directory set to the repository root.
+
+## Test field switching
+
+From the repository root, run `.\tests\Focus.ps1 -Stage $stage` on an interactive Windows desktop. Activate the **LazyPapy test A** window if needed, then let the test finish without switching apps. It uses a fixed phrase and two temporary windows to check insertion, cancellation and recovery. No microphone or recording is required.
 
 ## Native library and installer
 

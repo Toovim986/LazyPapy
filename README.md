@@ -5,9 +5,9 @@
 Press F8, say a sentence, and press F8 again. Your words appear at the cursor.</p>
 
 <p align="center">
-  <a href="https://github.com/Toovim986/LazyPapy/releases/latest/download/LazyPapy-Core-1.3.2-Setup-x64.exe"><strong>Download for Windows x64</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/Toovim986/LazyPapy/releases/latest/download/LazyPapy-Core-1.3.3-Setup-x64.exe"><strong>Download for Windows x64</strong></a> &nbsp; · &nbsp;
   <a href="https://toovim986.github.io/LazyPapy/LazyPapy.pdf"><strong>Quick guide (PDF, Russian)</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.2">Release notes &amp; checksum</a> &nbsp; · &nbsp;
+  <a href="https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.3">Release notes &amp; checksum</a> &nbsp; · &nbsp;
   <a href="PRIVACY.md">Privacy</a> &nbsp; · &nbsp;
   <a href="BUILDING.md">Build from source</a>
 </p>
@@ -20,10 +20,12 @@ The desktop interface is currently in Russian. The installer offers English and 
 
 ## Your first sentence
 
-1. Install [LazyPapy Core 1.3.2](https://github.com/Toovim986/LazyPapy/releases/download/v1.3.2/LazyPapy-Core-1.3.2-Setup-x64.exe) on Windows 10 (1809 or later) or Windows 11, x64, with .NET Framework 4.8. The installer is unsigned. [Verify the download](#verify-the-download) before running it.
+1. Install [LazyPapy Core 1.3.3](https://github.com/Toovim986/LazyPapy/releases/download/v1.3.3/LazyPapy-Core-1.3.3-Setup-x64.exe) on Windows 10 (1809 or later) or Windows 11, x64, with .NET Framework 4.8. The installer is unsigned. [Verify the download](#verify-the-download) before running it.
 2. Open the bottom-left menu, **Русский**, and choose **English** for English speech. For a mix of languages, choose **Русский + English**.
 3. Click inside a blank document in Notepad. Tap **F8**, wait for the waveform, and say “Let’s move the meeting to Friday.”
 4. Tap **F8** again to insert the text. You can also hold the shortcut while speaking and release it to finish. **Esc** cancels the recording.
+
+**Switching chats?** You can change windows or click another field while speaking. LazyPapy uses the field focused when you stop. Keep the cursor there until the text appears. If LazyPapy cannot confirm the destination, click the notification to copy your phrase.
 
 **Playback is muted during dictation by default.** To keep listening to other audio, open the gear, find **Звук при диктовке** and choose **Без изменений**. A third option lowers playback volume.
 
@@ -64,10 +66,10 @@ Open **Без ИИ** (“No AI”) to see the local search. Models appear as the
 
 ## Verify the download
 
-Download both the installer and **SHA256SUMS.txt** from the [same release](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.2). Run this in the download folder in PowerShell.
+Download both the installer and **SHA256SUMS.txt** from the [same release](https://github.com/Toovim986/LazyPapy/releases/tag/v1.3.3). Run this in the download folder in PowerShell.
 
 ```powershell
-Get-FileHash .\LazyPapy-Core-1.3.2-Setup-x64.exe -Algorithm SHA256
+Get-FileHash .\LazyPapy-Core-1.3.3-Setup-x64.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

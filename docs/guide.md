@@ -28,7 +28,7 @@ Drag a WAV file onto the main window. Use 16-bit PCM, mono or stereo, with a sam
 
 **No waveform.** Check the microphone selector and Windows microphone access for desktop apps. Confirm that another application has not taken exclusive control of the device.
 
-**The phrase did not appear.** Try a normal Notepad window first. Switching windows during dictation, protected controls and elevated apps can prevent insertion. Use the notification or open the tray icon and copy the result. Check the target before retrying.
+**The phrase did not appear.** You can change chats or windows while speaking. Click an editable field before you stop and leave it focused until the text appears. If LazyPapy detects a change during processing, it keeps the phrase for you to copy. Click the notification to retrieve it. Some custom editors, protected controls and elevated apps may prevent insertion. Try a regular Notepad window to check.
 
 **Only two modes appear.** This is expected until a model is connected. Open **Без ИИ**. For a model in a custom folder, use **Модели и API** and **Добавить папку**. For Ollama or LM Studio, start the local server. A recommendation is an estimate. Use **Проверить** for a test request.
 

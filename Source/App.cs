@@ -25,9 +25,9 @@ partial class App:Form {
  ComboBox langs=new ComboBox();
  CheckBox dot=new CheckBox();
  ComboBox sources=new ComboBox(); System.Collections.Generic.Dictionary<string,string> inputs=Mic.Inputs(); int key,esc=27;
- bool targetLost;bool held,busy,registered,opening,abortOpen; DateTime pressed;
+ bool held,busy,registered,opening,abortOpen; DateTime pressed;
  DateTime started;
- P target,focus;
+ P target; // Initial screen for the recording overlay only.
  readonly string[] codes=Voice.Languages;
  Color ink=PaintKit.Ink,teal=PaintKit.Violet;
  const bool test=false;
@@ -62,7 +62,7 @@ partial class App:Form {
  }
  public App(){
   bubble.mascot=wave.mascot;
-  Text="LazyPapy Core 1.3.2";Font=new Font("Segoe UI",10);ForeColor=ink;BackColor=Color.FromArgb(247,250,249);
+  Text="LazyPapy Core 1.3.3";Font=new Font("Segoe UI",10);ForeColor=ink;BackColor=Color.FromArgb(247,250,249);
   ClientSize=new Size(514,583);FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
   Icon=Theme.AppIcon();tray.Icon=Icon;tray.Text=Text;Design();
   ReadEngine();SetupPanel(File.Exists("preferences.txt")?File.ReadAllLines("preferences.txt"):new string[0]);
@@ -264,9 +264,9 @@ partial class App:Form {
  async void BeginCapture(bool shortcut){
   busy=true;
 
-  target=DictationTarget();focus=Input.Focus();
+  target=DictationTarget();
   compactCapture=shortcut||!Visible;
-  settingsPanel.Hide();wave.Show();dock.Collapse();targetLost=false;Resolve();SetLocked(true);reviewing=false;rev++;lastPreview="";waitingSwitch=false;
+  settingsPanel.Hide();wave.Show();dock.Collapse();Resolve();SetLocked(true);reviewing=false;rev++;lastPreview="";waitingSwitch=false;
   sources.Enabled=langs.Enabled=hot.Enabled=false;
   status.Text="Подключаю микрофон…";tip.Text="Дождитесь индикатора записи.";
   try{
@@ -278,7 +278,6 @@ partial class App:Form {
    bool quiet=await playback.Start(playbackMode);
    if(IsDisposed){input.Dispose();playback.Dispose();return;}
    mic=input;opening=false;if(abortOpen){Cancel("Отменено",Mood.Idle);return;}
-   if(target!=DictationTarget()){Cancel("Окно изменилось");return;}
    if(compactCapture&&Visible)ToTray();
    mic.Start();
    voice.Start(speech);bubble.meter.Reset();wave.level=0;wave.live=true;wave.mascot.Set(Mood.Listen);status.SetPhase(Mood.Listen);started=DateTime.UtcNow;
@@ -296,7 +295,6 @@ partial class App:Form {
  void TickAudio(){
   if(opening && held && !TriggerHeld()){held=false;if((DateTime.UtcNow-pressed).TotalMilliseconds>=380)abortOpen=true;} if(mic==null)return;
   try{
-   if(target!=DictationTarget()||focus!=Input.Focus())targetLost=true;
    var age=DateTime.UtcNow-started;
    if(held && !TriggerHeld()){held=false;if((DateTime.UtcNow-pressed).TotalMilliseconds>=380){Stop();return;}}
    if(age.TotalMinutes>=10){Stop();return;}
@@ -322,6 +320,10 @@ partial class App:Form {
  }
  bool finishingSpeech,discardResult;
  async void Stop(){
+  // Select the recipient at stop, before draining audio or waiting for transcription.
+  var window=DictationTarget();
+  bool own=window==Handle;
+  var destination=Input.CaptureField(own?P.Zero:window);
   DynamicMenu.Dismiss(bubble);style.Enabled=false;finishingSpeech=true;status.Text="Обрабатываю…";discardResult=false;busy=true;rev++;ReleaseSwitch();
   try{
    try{mic.Drain(true,Feed);}finally{EndCapture();}
@@ -332,18 +334,18 @@ partial class App:Form {
    string result=await FinalizeText(raw,speech,dest,mode,contextual);
    if(discardResult){Cancel("Отменено",Mood.Idle);return;}
    if(result==""){Cancel("Речь не обнаружена");return;}
-   bool own=target==Handle;
    if(mode>=2 && MissingData(Readable(raw),result)){
     Cancel("Проверьте текст",Mood.Unsure,true);if(!compactCapture)OpenPanel();tip.Text="Числа, ссылка или адрес могли измениться. Автовставка остановлена.";return;
    }
+   var field=await destination;
+   if(discardResult){Cancel("Отменено",Mood.Idle);return;}
    if(mode==4){
-    reviewTarget=target;reviewFocus=focus;reviewing=!own;
+    reviewTarget=field;reviewing=field!=null;
     Cancel("Черновик ЦСЯ · проверьте текст",Mood.Unsure,true);if(!compactCapture)OpenPanel();
     tip.Text="Экспериментальный перевод. Сверьте смысл и написание перед вставкой.";return;
    }
-   for(int i=0;!own && i<35 && (Down(Keys.Menu)||Down(Keys.ShiftKey)||Down(Keys.ControlKey));i++)await Task.Delay(20);
+   bool ok=await Input.Insert(field,result,()=>discardResult);
    if(discardResult){Cancel("Отменено",Mood.Idle);return;}
-   bool ok=!own&&!targetLost&&Input.Insert(target,focus,result);
    Cancel(own?"Фраза готова":ok?"Текст введён":"Фраза в LazyPapy Core. Скопируйте её",Mood.Happy,!ok);
   }catch(Exception ex){Cancel("Не удалось обработать фразу");tip.Text=ex.Message;if(!compactCapture)OpenPanel();}
  }
@@ -358,4 +360,3 @@ partial class App:Form {
   EndCapture();if(voice!=null)voice.Dispose();tray.Dispose();stream.Dispose();bubble.Dispose();base.OnFormClosing(e);
  }
 }
-
